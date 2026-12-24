@@ -4,9 +4,36 @@
 @media(max-width:880px){aside{display:none}select{display:block;width:30%}main{margin:0}header{gap:6px;padding:10px 3%}input,select{padding:9px 6px}#body{width:94%}.hero{margin:16px 0}.hero svg{width:26%}td,th{padding:9px}article{grid-template-columns:56px 1fr}body{font-size:15px}}
 @media(max-width:560px){.hero svg{display:none}.hero{padding:20px}h2{font-size:25px}table{font-size:14px}header button{font-size:14px}td{overflow-wrap:anywhere}}
 @media print{aside,header,#quick,svg{display:none}main{margin:0}section{break-before:page}article,tr{break-inside:avoid}th{color:black}#body{padding:0}}
+header{flex-wrap:wrap}
+#listen,.chapterPlay{background:#00695d;color:white;border-radius:24px;padding:9px 15px;white-space:nowrap;font-size:14px}
+.chapterPlay{background:#e3f3ec;color:#075e54;margin:0 0 14px}
+#listen:hover,.chapterPlay:hover{background:#184856;color:white}
+#reader{width:100%;background:#edf6f2;border:1px solid #bedad0;border-radius:14px;padding:10px 14px}
+#reader select{display:block;width:auto;font-size:14px;padding:6px;background:white}
+#reader #chapter{flex:1;max-width:340px;font-weight:600}
+#reader audio{width:100%;height:40px;display:block;margin:6px 0}
+.controls{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.controls button{padding:6px;font-size:14px}
+.controls button:disabled{opacity:.35;cursor:default}
+#transcript{max-height:25vh;overflow-y:auto;margin:8px 0}
+#transcript button{display:block;text-align:left;width:100%;padding:7px;border-radius:7px;font-weight:400;color:#173748;font-size:15px}
+#transcript button.current{background:#ffe9a6}#transcript button:hover{box-shadow:inset 0 0 0 1px #00695d}
+#reader details{font-size:14px}#reader summary{cursor:pointer;color:#075e54;font-weight:650}
+#notice{font-size:14px;color:#92370a}
+@media(max-width:600px){header{gap:4px}#listen{padding:8px;font-size:13px}#clear{padding:3px}header>select{width:24%}#reader{padding:6px}.controls{gap:2px}.controls button{font-size:13px;padding:5px}#reader small{display:none}#reader #chapter{width:40%}#transcript{max-height:20vh}}
+@media print{.chapterPlay{display:none}}
 </style>
 <aside><a class="logo" href="#top"><i>ϟ</i> CHARGED UP</a><label>2023 • Study guide</label><a href="#s1"><b>01</b>Introduction</a><a href="#s2"><b>02</b>Season overview</a><a href="#s3"><b>03</b>Game sponsor</a><a href="#s4"><b>04</b>Game overview</a><a href="#s5"><b>05</b>Arena</a><a href="#s6"><b>06</b>Match play</a><a href="#s7"><b>07</b>Robot gameplay</a><a href="#s8"><b>08</b>Human rules</a><a href="#s9"><b>09</b>Robot construction</a><a href="#s10"><b>10</b>Inspection</a><a href="#s11"><b>11</b>Tournaments</a><a href="#s12"><b>12</b>Glossary</a></aside>
-<main id="top"><header><select aria-label="Go to section"><option value="top">Sections</option><option value="s1">1. Introduction</option><option value="s2">2. Season overview</option><option value="s3">3. Game sponsor</option><option value="s4">4. Game overview</option><option value="s5">5. Arena</option><option value="s6">6. Match play</option><option value="s7">7. Robot gameplay</option><option value="s8">8. Human rules</option><option value="s9">9. Robot construction</option><option value="s10">10. Inspection</option><option value="s11">11. Tournaments</option><option value="s12">12. Glossary</option></select><input aria-label="Search all notes" type="search" placeholder="Search rules, topics or page numbers…" autocomplete="off"><button id="clear">Clear</button></header>
+<main id="top"><header><select aria-label="Go to section"><option value="top">Sections</option><option value="s1">1. Introduction</option><option value="s2">2. Season overview</option><option value="s3">3. Game sponsor</option><option value="s4">4. Game overview</option><option value="s5">5. Arena</option><option value="s6">6. Match play</option><option value="s7">7. Robot gameplay</option><option value="s8">8. Human rules</option><option value="s9">9. Robot construction</option><option value="s10">10. Inspection</option><option value="s11">11. Tournaments</option><option value="s12">12. Glossary</option></select><input aria-label="Search all notes" type="search" placeholder="Search rules, topics or page numbers…" autocomplete="off"><button id="clear">Clear</button><button id="listen" aria-controls="reader" aria-expanded="false">▶ Listen</button>
+<div id="reader" role="region" aria-label="Section narration" hidden>
+<div class="controls"><small>Audio summaries</small><select id="chapter" aria-label="Audio chapter"></select>
+<select id="speed" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="closeAudio" aria-label="Close audio player">✕</button></div>
+<audio controls preload="none" aria-label="Recorded chapter summary"></audio>
+<div class="controls"><button id="prev">← Previous</button><button id="showText">Go to section</button><button id="next">Next →</button></div>
+<div role="status" id="notice"></div>
+<details id="words"><summary>Transcript · jump to a passage</summary><div id="transcript"></div></details>
+</div></header>
 <div id="body"><div id="intro"><div class="hero"><div><small>FIRST Robotics Competition &nbsp; / &nbsp; 2023</small><h1>Charged Up</h1><p>Score cones and cubes, connect three nodes in a row and balance on the charge station. Find the points, rules and exceptions for every part of the game.</p></div>
 <svg viewBox="0 0 260 190" aria-label="A yellow cone next to a purple cube" role="img"><ellipse cx="136" cy="158" rx="115" ry="16" fill="#bfded2"/><path d="M111 64L173 34Q180 31 188 34L244 58Q251 61 251 70V127Q251 137 244 140L183 165Q176 168 168 165L111 139Q105 136 105 127V76Q105 68 111 64" fill="#7553bc"/><path d="M111 65L175 35Q181 33 189 36L245 60L178 90Z" fill="#ac96ef"/><path d="M178 90L250 63V130Q250 137 242 140L178 166Z" fill="#513c90"/><path d="M14 145L77 119L155 144V154L88 181L14 156Z" fill="#c88112"/><path d="M14 145L80 115L155 144L88 172Z" fill="#ffcf44"/><path d="M35 142L74 20Q82 12 91 20L134 142Q92 169 35 142" fill="#ffbf26"/><path d="M91 20L134 142Q119 153 99 154Z" fill="#e79b14"/><path d="M52 132L77 34L69 136Z" fill="#ffdf77"/><ellipse cx="82.5" cy="20" rx="8.5" ry="3.7" fill="#ad6910"/></svg></div>
 <div class="tag">12 sections &nbsp; / &nbsp; 176 rules &nbsp; / &nbsp; 142 pages summarized</div><div id="quick"><a href="#points">Scoring</a><a href="#s7">Driving rules</a><a href="#s9">Robot limits</a><a href="#s10">Inspection</a><a href="#s11">Playoffs</a><a href="#s12">Glossary</a></div></div>
@@ -36,4 +63,82 @@ q.oninput=()=>{search();scrollTo(0,0)};one('#clear').onclick=()=>{reset();scroll
 many('aside a').forEach(a=>a.onclick=()=>{reset();document.querySelector(a.hash).scrollIntoView()});
 function update(){let active=sections.filter(s=>!s.hidden&&s.getBoundingClientRect().top<155).pop();many('aside a').forEach(a=>a.classList.toggle('active',!!active&&a.hash==='#'+active.id))}
 addEventListener('scroll',update,{passive:true});update();
+</script>
+<script>
+const chapters = [null,[[9,"Welcome to Charged Up, the twenty twenty-three FIRST Robotics Competition study guide. Section one. Introduction."],[10,"FIRST combines engineering with teamwork. Gracious professionalism means doing good work while respecting people. Coopertition means helping even the teams you face."],[10,"When you look up a rule, start with its first letter. G covers robot gameplay, H covers people, and R covers robot construction."],[9,"I covers inspection, and T covers tournaments. Check the exact wording when a decision comes down to a close call."]],[[9,"Section two. Season overview. FIRST Energize, presented by Qualcomm, is the theme for the twenty twenty-two to twenty twenty-three season."],[11,"It connects robotics to a real engineering question. How can we make energy affordable, reliable, and sustainable for everyone? That’s the focus of United Nations Sustainable Development Goal seven."]],[[9,"Section three. Game sponsor. Haas presents Charged Up, the twenty twenty-three FIRST Robotics Competition game."],[9,"The Gene Haas Foundation supports manufacturing education. Students learn technical skills they can use in engineering and manufacturing careers."]],[[10,"Section four. Game overview. Three robots play on each side. The higher score wins, but during qualifications, bonuses can move a team up the rankings even after a loss."],[10,"The first fifteen seconds are autonomous. Robots follow their programs without driver input. Then there’s a three second pause for scoring."],[11,"Drivers take control for two minutes and fifteen seconds. They collect cones and cubes, score them on grids, and complete horizontal links."],[9,"The last thirty seconds are the endgame. Keep scoring, park inside your community, or balance on your charge station."]],[[10,"Section five. The arena. Each end has three grids and a tilting charge station. Cross the field to collect pieces from human players, then return to your community."],[10,"Across all three grids, there are twenty-seven targets, called nodes. The bottom row has nine hybrid nodes that accept either shape."],[11,"For the two upper rows, remember this pattern. Cone, cube, cone. That pattern repeats across each grid. Aim cones over poles and place cubes on shelves."],[10,"Look for reflective tape on the cone poles. Eight numbered April Tags help robots locate the grids and the double substations."],[10,"The station can tilt fifteen degrees either way. Its lights come on when it’s within about two and a half degrees of level."],[10,"Those lights alone don’t guarantee engagement. And for people entering the field, look for green lights below the driver station windows or wait for official permission."]],[[10,"Section six. Match play. Each alliance starts with twenty-seven cones and twenty-two cubes. Each robot can carry one preload, and four pieces start on the staging marks."],[10,"From bottom to top, nodes score three, four, and six points in autonomous. During driver control, they score two, three, and five."],[11,"Leaving the community completely with your bumpers during autonomous earns three points. A link earns five. That’s three adjacent nodes in one row, with no double counting."],[11,"Once all twenty-seven nodes are filled, each node with extra valid pieces adds three points. A piece still supported by your robot doesn’t count."],[11,"In autonomous, one robot can earn eight for docking or twelve for engagement. At the finish, each robot can earn six for docking, ten for engagement, or two for parking."],[10,"For the activation ranking point, reach twenty-six station points. Eight in autonomous and two engagements at the finish give you twenty-eight. Parking doesn’t count toward activation."],[12,"Six links earn the sustainability ranking point. If both alliances score at least three pieces each in their own center grid, the requirement drops to five links for both sides."],[9,"A win gives two ranking points, and a tie gives one. With both bonuses, a win is worth four ranking points."]],[[10,"Section seven. Robot gameplay. The height limit in play is seventy-eight inches. Reach no more than forty-eight inches beyond the frame, normally through one side at a time."],[11,"In an opponent’s community or loading zone, remember two different tests. If your bumpers enter, retract your mechanisms. If any part enters, avoid contact with opponents, even if they initiate it."],[11,"For pinning, remember five, six, three. Stop within five seconds. Separate by six feet, or move either robot six feet from the starting point of the pin."],[9,"The pin also ends if the pinning robot gets pinned. Wait three seconds before trying to pin the same opponent again."],[12,"Completely outside your own loading zone and community, control at most one piece. Launch only with part of your robot in your community. Leave opposing scored pieces alone."],[11,"During endgame, stay clear of opponents on their station. Even contact through a game piece can award docking and engagement. A foul gives the other side five points. A tech foul gives twelve."]],[[10,"Section eight. Human rules. Up to five people make up a drive team. Three students share driving and human player roles. Add a coach and a technician."],[10,"Only one person may be a nonstudent. Wear visible role buttons. Put at least one human player from your alliance behind the substation starting line."],[10,"Start your robot entirely inside the community, clear of the platform, with at most one fully supported preload. During autonomous, leave the controls alone except for safety."],[11,"During driver control, only human players introduce game pieces through the portals. Never reach into a portal occupied by a robot, or touch a piece that a robot is touching."],[10,"Wait for green or permission, and use an open gate. For a scoring question, one student can speak to the head referee with one silent observer."]],[[11,"Section nine. Robot construction. Start with a fixed frame perimeter of at most one hundred twenty inches. A thirty inch square uses that entire allowance. Starting height is limited to fifty-four inches."],[11,"The match weight limit is one hundred twenty-five pounds after the specified exclusions. Those include bumpers, the battery assembly within the allowed cable limits, and event location tags."],[11,"Each bumper set can weigh up to fifteen pounds. Keep it within seven and a half inches of the floor. Protect every outside corner and display your team number clearly in white."],[11,"Check the six hundred dollar fair market value limit per non-kit item. Fabricate after kickoff unless an exception applies. Preseason designs and software need publicly available source files before kickoff."],[11,"Match each motor to its allowed controller. Use one approved twelve volt battery, isolate the frame from the electrical system, and keep the main breaker accessible. Check wire sizes against the circuit protection table."],[8.8,"The robo RIO controls the robot. Use the approved radio and keep communications within four megabits per second. The robot signal light must be visible."],[10,"For pneumatics, distinguish stored air from working air. Storage is limited to one hundred twenty P S I. Working pressure is limited to sixty. Check the detailed rules before inspection."]],[[10,"Section ten. Inspection. Your team builds the robot and its major mechanisms. Bring a student, the operator console, and every mechanism, decoration and configuration you plan to use."],[11,"Here’s the weight distinction. You can present up to one hundred fifty pounds of eligible hardware together. Each configuration you actually play must stay within one hundred twenty-five pounds."],[11,"Pass inspection before qualifications or playoffs. After changes, check rule I one oh four. Code changes, labels, and certain identical replacements can be exempt from reinspection."],[9,"An uninspected modification can affect a completed match. When you’re unsure, talk to an inspector. The lead robot inspector makes the final decision."]],[[7.74,"Section eleven. Tournaments. Qualification rank starts with your average ranking points. Leave out surrogate matches."],[10,"Break ties using average match score without fouls, then average station points, then average autonomous points. If teams are still tied, the system sorts them randomly."],[11,"Send a student to alliance selection. Eight captains pick from one through eight, then eight back to one. Declining an invitation rules out further invitations and backup eligibility."],[10,"Playoffs use double elimination. Losing in the upper bracket drops you into the lower bracket. A loss there eliminates you. Ranking points no longer count."],[11,"In a bracket tie, compare points from opponent tech fouls, then station points, then autonomous points. Replay if still tied. In the finals, the first alliance with two wins takes the event."],[11,"District standings combine results from your first two home district events with triple points from the district championship. Selection, playoff performance, awards, and team age can all contribute."],[11,"At the FIRST Championship, each alliance drafts four teams and fields three per match. Eight division champions advance to Einstein. A tied Einstein finals match is replayed."]],[[10,"Section twelve. Glossary. Here are the distinctions that can change a call. Momentary means under about three seconds. Continuous means over about ten. Repeated means more than once in a match."],[11,"Docked means the station supports the robot completely, directly or indirectly. Engaged adds two conditions. The station must be level, and every alliance robot touching it must be docked."],[10,"Mobility means your bumpers fully left the community at some point during autonomous. Parking means your bumpers finish entirely inside the community without docking."],[11,"Disabled means the robot stops operating for the rest of the match. Disqualification takes away qualification credit for that team, or the entire alliance’s score during playoffs."],[10,"Finally, R P means ranking points earned in a match. R S means ranking score, your average across counting matches. Use the glossary to check any other term."]]];
+const reader=one('#reader'), player=one('#reader audio'), chapter=one('#chapter'),
+ speed=one('#speed'),listen=one('#listen'),notice=one('#notice'),transcript=one('#transcript');
+let track=0, currentLine=-1;
+function setPanel(open){
+ reader.hidden=!open;
+ document.documentElement.style.scrollPaddingTop=(one('header').offsetHeight+10)+'px';
+ listen.setAttribute('aria-expanded',String(open));
+ listen.textContent=open?'Hide player':(track && !player.paused?'♫ Playing':'▶ Listen');
+}
+function playTrack(){
+ const request=track;
+ notice.textContent='';
+ player.play().catch(error=>{
+   if(request!==track || error.name==='AbortError')return;
+   notice.textContent=error.name==='NotAllowedError'?'Press play to continue.':'Unable to play this chapter. Reload the page and try again.';
+ });
+}
+function highlight(){
+ const lines=Array.from(transcript.children);
+ const n=lines.filter(b=>Number(b.dataset.start)<=player.currentTime).length-1;
+ if(n===currentLine)return;
+ currentLine=n;
+ lines.forEach((b,i)=>b.classList.toggle('current',i===n));
+ if(one('#words').open && lines[n]){
+   const row=lines[n].getBoundingClientRect(),box=transcript.getBoundingClientRect();
+   if(row.top<box.top || row.bottom>box.bottom)transcript.scrollTop+=row.top-box.top;
+ }
+}
+function startChapter(n,play=true){
+ if(!chapters[n])return;
+ track=n;chapter.value=String(n);currentLine=-1;
+ one('#prev').disabled=n===1;one('#next').disabled=n===sections.length;
+ notice.textContent='';
+ transcript.replaceChildren();
+ let offset=0;
+ for(const [length,phrase] of chapters[n]){
+   const b=document.createElement('button'),at=offset;
+   b.textContent=phrase;b.dataset.start=at;
+   b.onclick=()=>{player.currentTime=at;playTrack()};
+   transcript.append(b);offset+=length;
+ }
+ transcript.scrollTop=0;
+ player.src='audio/'+n+'.mp3';
+ player.defaultPlaybackRate=player.playbackRate=Number(speed.value);
+ player.load();highlight();
+ if(play)playTrack();
+}
+sections.forEach((sec,i)=>{
+ const n=i+1,title=sec.querySelector('h2').textContent;
+ chapter.add(new Option(n+'. '+title,n));
+ const b=document.createElement('button');
+ b.className='chapterPlay';b.textContent='▶ Listen to summary · '+Math.round(chapters[n].reduce((v,line)=>v+line[0],0)+.5)+'s';
+ b.setAttribute('aria-label','Listen to '+title+' summary');
+ b.onclick=()=>{setPanel(true);startChapter(n);sec.scrollIntoView()};
+ sec.querySelector('h2').after(b);
+});
+listen.onclick=()=>{
+ if(!reader.hidden){setPanel(false);return}
+ const visible=sections.filter(s=>!s.hidden);
+ const active=visible.filter(s=>s.getBoundingClientRect().top<one('header').offsetHeight+90).pop()||visible[0]||sections[0];
+ setPanel(true);
+ if(!track||player.ended)startChapter(sections.indexOf(active)+1);else if(player.paused)playTrack();
+};
+one('#closeAudio').onclick=()=>{player.pause();setPanel(false);listen.focus()};
+one('#showText').onclick=()=>{reset();sections[track-1].scrollIntoView()};
+one('#prev').onclick=()=>startChapter(track-1);
+one('#next').onclick=()=>startChapter(track+1);
+chapter.onchange=()=>startChapter(Number(chapter.value));
+speed.onchange=()=>{player.defaultPlaybackRate=player.playbackRate=Number(speed.value)};
+player.onratechange=()=>{if(Array.from(speed.options).some(o=>+o.value===player.playbackRate))speed.value=String(player.playbackRate)};
+player.ontimeupdate=highlight;
+one('#words').ontoggle=()=>{currentLine=-1;highlight()};
+player.onended=()=>{if(track<sections.length)startChapter(track+1);else listen.textContent=reader.hidden?'▶ Listen':'Hide player'};
+player.onerror=()=>{notice.textContent='Recording unavailable. Check your connection or try another chapter.'};
+new ResizeObserver(()=>{document.documentElement.style.scrollPaddingTop=(one('header').offsetHeight+10)+'px'}).observe(one('header'));
 </script></html>
