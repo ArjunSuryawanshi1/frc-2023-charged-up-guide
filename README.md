@@ -20,4 +20,10 @@ These independent study notes summarize the 2023 edition. Consult the official s
 
 ## Listen to the guide
 
-Choose **Listen** to start at the current section, or **Listen to summary** under a section title. The twelve prerecorded chapters summarize the sections. Detailed tables and rule entries are available in writing. Select any transcript passage to jump to it. Playback continues to the next chapter automatically. Hiding the player keeps it playing. Closing it pauses playback.
+Select **Listen** to start the detailed guide or **Read section** to begin a chapter. Search for a rule number or a page first to begin at that entry. Playback continues through later sections. **Summary** plays the short recording for the selected chapter.
+
+The active word is highlighted in the guide or the inline summary. Select another word to seek. **Follow text** switches automatic scrolling on and off. **Find word** returns to the current word. Hide the player to keep listening or close it to stop. A new search ends playback.
+
+The 12 full recordings use Kokoro with the Heart voice. They cover the expanded notes, headings, rules and tables. Duplicate page citations beside rules are visual references. The 12 shorter recordings use the original narrator. Timings are approximate, particularly for numbers, abbreviations and part identifiers.
+
+Audio stays in local MP3 files. No speech service runs in the browser. When editing, keep the section text and its recording in sync. The timing arrays in `index.html` store milliseconds from the start of each chapter for each whitespace-separated token. The player checks the count before highlighting.
