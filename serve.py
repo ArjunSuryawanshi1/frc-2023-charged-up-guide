@@ -6,6 +6,9 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 FILES = {f"/audio/{i}.mp3": ROOT / "audio" / f"{i}.mp3" for i in range(1, 13)}
 FILES.update({f"/audio/guide{i}.mp3": ROOT / "audio" / f"guide{i}.mp3" for i in range(1, 13)})
+for name, path in list(FILES.items()):
+    for pace in ("75", "125", "150", "200"):
+        FILES[f"/audio/{pace}/{path.name}"] = path.parent / pace / path.name
 FILES["/"] = FILES["/index.html"] = ROOT / "index.html"
 
 

@@ -26,4 +26,6 @@ The active word is highlighted in the guide or the inline summary. Select anothe
 
 The 12 full recordings use Kokoro with the Heart voice. They cover the expanded notes, headings, rules and tables. Duplicate page citations beside rules are visual references. The 12 shorter recordings use the original narrator. Timings are approximate, particularly for numbers, abbreviations and part identifiers.
 
-Audio stays in local MP3 files. No speech service runs in the browser. When editing, keep the section text and its recording in sync. The timing arrays in `index.html` store milliseconds from the start of each chapter for each whitespace-separated token. The player checks the count before highlighting.
+Each playback speed has its own MP3. The versions at 0.75×, 1.25×, 1.5× and 2× use pitch-preserving speech processing with different timing for pauses and consonants. The original recording plays at 1×. Changing speed keeps your place within the current word. Loading another recording may take a moment.
+
+Keep the entire `audio` folder for offline use. No speech service runs in the browser. When editing, keep the section text and its recordings in sync. The `timing` and `pacedTimings` arrays in `index.html` store milliseconds from the start of each recording for each whitespace-separated token. The player checks the count before highlighting.
