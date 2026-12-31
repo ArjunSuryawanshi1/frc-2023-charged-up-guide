@@ -39,6 +39,7 @@ article.speaking,tr.speaking{box-shadow:inset 3px 0 #df9b10}
 article.speaking>b{padding-left:5px}
 td,th,article div{overflow-wrap:anywhere}
 #body{padding-bottom:55vh}
+@media screen{#intro:has(~ #s1.reading){min-height:50vh}}
 @media(max-width:600px){
  #reader{padding:5px}#reader select{font-size:13px;padding:5px 2px}
  #reader .controls button{font-size:12px;padding:5px 3px}
@@ -351,20 +352,30 @@ const reader=one('#reader'), player=one('#reader audio'), chapter=one('#chapter'
  follow=one('#follow'), header=one('header');
 let track=0, current=-1, marks=[], tokens=[], frame, activeRow, activeWord, activeSection;
 const following=()=>follow.getAttribute('aria-pressed')==='true';
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-function positionWord(immediate=false){
- if(!activeWord || !activeWord.getClientRects().length)return;
- const box=activeWord.getBoundingClientRect(), top=header.getBoundingClientRect().bottom;
- const room=innerHeight-top;
- if(immediate || box.top<top+10 || box.bottom>innerHeight-Math.min(80,room*.22)){
-   scrollBy({top:box.top-top-Math.max(12,room*.32),behavior:immediate||reduced.matches?'instant':'smooth'});
- }
+function positionWord(){
+ if(!activeWord)return;
+ const box=activeWord.getBoundingClientRect();
+ if(!box.height)return;
+ const view=window.visualViewport;
+ const top=Math.max(header.getBoundingClientRect().bottom,view?.offsetTop||0);
+ const bottom=view?view.offsetTop+view.height:innerHeight;
+ if(bottom<=top)return;
+ // Keep the word centered below the sticky controls. Ignore subpixel rounding.
+ const offset=(box.top+box.bottom-top-bottom)/2;
+ if(Math.abs(offset)>0.75)scrollBy({top:offset,behavior:'instant'});
 }
+function recenter(){
+ if(following()&&activeWord)positionWord();
+}
+addEventListener('resize',recenter);
+window.visualViewport?.addEventListener('resize',recenter);
+window.visualViewport?.addEventListener('scroll',recenter);
+addEventListener('scroll',()=>{if(!player.paused)recenter()},{passive:true});
 function setPanel(open){
  reader.hidden=!open;
  listen.setAttribute('aria-expanded',String(open));
  listen.textContent=open?'Hide player':(track&&!player.paused?'♫ Playing':'▶ Listen');
- if(following()&&activeWord)positionWord(true);
+ recenter();
 }
 function playTrack(){
  const request=track;
@@ -395,7 +406,7 @@ function highlight(jump=false){
  activeWord.classList.add('spoken');
  activeRow=activeWord.closest('article,tr,p,.brief button');
  activeRow?.classList.add('speaking');
- if(following())positionWord(jump);
+ recenter();
 }
 function tick(){
  highlight();
@@ -647,10 +658,10 @@ one('#closeAudio').onclick=()=>{
      scrollBy({top:anchor.getBoundingClientRect().top-y,behavior:'instant'});
  });
 };
-one('#here').onclick=()=>{if(q.value)reset();positionWord(true)};
+one('#here').onclick=()=>{if(q.value)reset();positionWord()};
 follow.onclick=()=>{
  follow.setAttribute('aria-pressed',String(!following()));
- if(following())positionWord(true);
+ if(following())positionWord();
 };
 one('#prev').onclick=()=>startChapter(track-1);
 one('#next').onclick=()=>startChapter(track+1);
@@ -660,7 +671,7 @@ speed.onchange=()=>{
  changePace(speed.value);
  speed.blur();
 };
-player.onplay=()=>{cancelAnimationFrame(frame);tick();if(reader.hidden)setPanel(false)};
+player.onplay=()=>{cancelAnimationFrame(frame);recenter();tick();if(reader.hidden)setPanel(false)};
 player.onpause=()=>{cancelAnimationFrame(frame);if(reader.hidden)setPanel(false)};
 document.addEventListener('keydown',event=>{
  if(event.key!==' '||!track||player.ended||event.defaultPrevented||event.isComposing)return;
@@ -683,6 +694,9 @@ function stopForNavigation(){
 q.addEventListener('input',stopForNavigation,true);
 menu.addEventListener('change',stopForNavigation,true);
 many('aside a,#quick a,.toReview,.return').forEach(a=>a.addEventListener('click',stopForNavigation,true));
-new ResizeObserver(()=>{document.documentElement.style.scrollPaddingTop=(header.offsetHeight+10)+'px'}).observe(header);
+new ResizeObserver(()=>{
+ document.documentElement.style.scrollPaddingTop=(header.offsetHeight+10)+'px';
+ recenter();
+}).observe(header);
 
 </script></html>

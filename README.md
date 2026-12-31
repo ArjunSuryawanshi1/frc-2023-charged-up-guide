@@ -22,7 +22,7 @@ These independent study notes summarize the 2023 edition. Consult the official s
 
 Select **Listen** to start the detailed guide or **Read section** to begin a chapter. Search for a rule number or a page first to begin at that entry. Playback continues through later sections. **Summary** plays the short recording for the selected chapter.
 
-The active word is highlighted in the guide or the inline summary. Select another word to seek. **Follow text** switches automatic scrolling on and off. **Find word** returns to the current word. Hide the player to keep listening or close it to stop. A new search ends playback.
+The active word is highlighted in the guide or the inline summary. Select another word to seek. **Follow text** keeps the spoken word vertically centered between the player and the bottom of the screen. Turn it off to scroll freely. **Find word** returns to the current word. Hide the player to keep listening or close it to stop. A new search ends playback.
 
 The 12 full recordings use Kokoro with the Heart voice. They cover the expanded notes, headings, rules and tables. Duplicate page citations beside rules are visual references. The 12 shorter recordings use the original narrator. Timings are approximate, particularly for numbers, abbreviations and part identifiers.
 
