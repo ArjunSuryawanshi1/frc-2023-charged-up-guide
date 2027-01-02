@@ -77,10 +77,15 @@ td,th,article div{overflow-wrap:anywhere}
 .gate p{padding:0;margin:10px 0}
 .gate progress{display:block;accent-color:#00695d;width:100%;height:12px;margin:8px 0}
 .gate button{background:#00695d;color:white;border-radius:24px;padding:8px 15px;font-size:14px}
+#continueReading{display:block;text-align:left;margin:18px 0 0;background:#e3f3ec;color:#075e54;padding:12px 18px;border-radius:12px;font-size:15px;font-variant-numeric:tabular-nums}
+#continueReading:hover{background:#00695d;color:white}
+#saveWarning{width:100%;font-size:14px;color:#92370a}
+@media print{#continueReading{display:none}}
 #quizReady{font-size:14px;text-decoration:underline}
 </style>
 <aside><a class="logo" href="#top"><i>ϟ</i> CHARGED UP</a><label>2023 • Study guide</label><a href="#s1"><b>01</b>Introduction</a><a href="#s2"><b>02</b>Season overview</a><a href="#s3"><b>03</b>Game sponsor</a><a href="#s4"><b>04</b>Game overview</a><a href="#s5"><b>05</b>Arena</a><a href="#s6"><b>06</b>Match play</a><a href="#s7"><b>07</b>Robot gameplay</a><a href="#s8"><b>08</b>Human rules</a><a href="#s9"><b>09</b>Robot construction</a><a href="#s10"><b>10</b>Inspection</a><a href="#s11"><b>11</b>Tournaments</a><a href="#s12"><b>12</b>Glossary</a></aside>
 <main id="top"><header><select aria-label="Go to section"><option value="top">Sections</option><option value="s1">1. Introduction</option><option value="s2">2. Season overview</option><option value="s3">3. Game sponsor</option><option value="s4">4. Game overview</option><option value="s5">5. Arena</option><option value="s6">6. Match play</option><option value="s7">7. Robot gameplay</option><option value="s8">8. Human rules</option><option value="s9">9. Robot construction</option><option value="s10">10. Inspection</option><option value="s11">11. Tournaments</option><option value="s12">12. Glossary</option></select><input aria-label="Search all notes" type="search" placeholder="Search rules, topics or page numbers…" autocomplete="off"><button id="clear">Clear</button><button id="listen" aria-controls="reader" aria-expanded="false">▶ Listen</button>
+<div id="saveWarning" role="status" hidden>Browser storage unavailable. Progress may be lost when you close this page.</div>
 <div id="reader" role="region" aria-label="Section narration" hidden>
 <div class="controls">
 <select id="mode" aria-label="Reading mode"><option value="guide">Full guide</option><option value="brief">Summary</option></select>
@@ -94,7 +99,7 @@ td,th,article div{overflow-wrap:anywhere}
 <button id="next" aria-label="Next section">Next →</button></div>
 <button id="quizReady" hidden></button><div role="status" id="notice"></div>
 </div></header>
-<div id="body"><div id="intro"><div class="hero"><div><small>FIRST Robotics Competition &nbsp; / &nbsp; 2023</small><h1>Charged Up</h1><p>Score cones and cubes, connect three nodes in a row and balance on the charge station. Find the points, rules and exceptions for every part of the game.</p></div>
+<div id="body"><div id="intro"><button id="continueReading" hidden></button><div class="hero"><div><small>FIRST Robotics Competition &nbsp; / &nbsp; 2023</small><h1>Charged Up</h1><p>Score cones and cubes, connect three nodes in a row and balance on the charge station. Find the points, rules and exceptions for every part of the game.</p></div>
 <svg viewBox="0 0 260 190" aria-label="A yellow cone next to a purple cube" role="img"><ellipse cx="136" cy="158" rx="115" ry="16" fill="#bfded2"/><path d="M111 64L173 34Q180 31 188 34L244 58Q251 61 251 70V127Q251 137 244 140L183 165Q176 168 168 165L111 139Q105 136 105 127V76Q105 68 111 64" fill="#7553bc"/><path d="M111 65L175 35Q181 33 189 36L245 60L178 90Z" fill="#ac96ef"/><path d="M178 90L250 63V130Q250 137 242 140L178 166Z" fill="#513c90"/><path d="M14 145L77 119L155 144V154L88 181L14 156Z" fill="#c88112"/><path d="M14 145L80 115L155 144L88 172Z" fill="#ffcf44"/><path d="M35 142L74 20Q82 12 91 20L134 142Q92 169 35 142" fill="#ffbf26"/><path d="M91 20L134 142Q119 153 99 154Z" fill="#e79b14"/><path d="M52 132L77 34L69 136Z" fill="#ffdf77"/><ellipse cx="82.5" cy="20" rx="8.5" ry="3.7" fill="#ad6910"/></svg></div>
 <div class="tag">12 sections &nbsp; / &nbsp; 176 rules &nbsp; / &nbsp; 142 pages summarized &nbsp; / &nbsp; 120 questions</div><div id="quick"><a href="#points">Scoring</a><a href="#s7">Driving rules</a><a href="#s9">Robot limits</a><a href="#s10">Inspection</a><a href="#s11">Playoffs</a><a href="#s12">Glossary</a></div></div>
 <div id="status" role="status" hidden></div><section id="s1"><small>Section 01   /   Pages 1–13</small><h2>Introduction</h2><a class="toReview" href="#review1">Quiz locked ↓</a><p>FIRST combines engineering with teamwork. Gracious Professionalism means doing good work while respecting people. Coopertition means helping even the teams you face.</p><div class="group"><h3>How to read an update</h3><table><thead><tr><th>Marking</th><th>Meaning</th></tr></thead><tbody><tr><td>Yellow highlight</td><td>New wording</td></tr><tr><td>Struck-through text</td><td>Removed wording</td></tr><tr><td>Green headline with *</td><td>A recurring rule whose details may change</td></tr><tr><td>Blue headline</td><td>Season-specific rule summary</td></tr><tr><td>G · H · R · I · T</td><td>Gameplay · people · construction · inspection · tournament</td></tr><tr><td>Q&amp;A</td><td>Opened January 11, 2023 at noon Eastern. Updates generally appeared before 5 pm Eastern.</td></tr></tbody></table></div><div class="group"><h3>Page-by-page notes</h3><article data-page="1"><b>p. 1</b><div><strong>Cover</strong><p>CHARGED UP presented by Haas is the 2023 FIRST Robotics Competition game. The manual combines field specifications, rules and event procedures.</p></div></article><article data-page="2"><b>p. 2</b><div><strong>Contents I</strong><p>Find FIRST values, season context and the physical field, including scoring targets and vision aids.</p></div></article><article data-page="3"><b>p. 3</b><div><strong>Contents II</strong><p>Find field electronics, match scoring, conduct, robot design, bumpers, motors and power distribution.</p></div></article><article data-page="4"><b>p. 4</b><div><strong>Contents III</strong><p>Find controls, pneumatics, the operator console, inspection, events, playoffs and advancement.</p></div></article><article data-page="5"><b>p. 5</b><div><strong>Contents IV</strong><p>The last entries point to Championship pit crews, the Einstein bracket and the glossary.</p></div></article><article data-page="6"><b>p. 6</b><div><strong>Why FIRST exists</strong><p>Dean Kamen founded FIRST to bring students into science and engineering through team competition. Its programs span age groups. FIRST remembers educator Dr. Woodie Flowers, who died in 2019. FIRST stands for For Inspiration and Recognition of Science and Technology. Robotics Competition serves grades 9–12, ages 14–18. Tech Challenge covers grades 7–12, ages 12–18. LEGO League includes Discover for ages 4–6, Explore for 6–10 and Challenge for 9–16, with local differences. Woodie Flowers lived from 1943 to 2019.</p></div></article><article data-page="7"><b>p. 7</b><div><strong>How the season starts</strong><p>Students and mentors build, program, raise funds and compete together. Kickoff reveals the challenge and supplies initial resources. Gracious Professionalism asks teams to value both good work and the people doing it. Kickoff was January 7. FIRST projected 80,000 students, 3,300 teams, 61 regionals, 94 district events and 11 district championships. About 600 teams were expected at Championship in April.</p></div></article><article data-page="8"><b>p. 8</b><div><strong>Competing with respect</strong><p>Flowers’ advice and the mentoring award recipients’ message connect skill to kindness. Coopertition means helping another team field its best robot even when you will face it later. Sharing a spare part with a rival lets the match test both teams’ skills. Mentor award winners ask teams to carry that same integrity into judging, strategy and everyday decisions.</p></div></article><article data-page="9"><b>p. 9</b><div><strong>Volunteers make the event possible</strong><p>Teams can compete hard, share knowledge, respect calls and thank the people who run the field. Volunteering offers experience with other teams and a view of event operations. Volunteers teach, learn, make friends and give back. Teams can help by making newcomers feel welcome and recognizing the time volunteers donate. The mentor message credits Woodie Flowers, Liz Calef, Mike Bastoni, Ken Patton, Kyle Hughes, Bill Beatty, Dave Verbrugge, Andy Baker, Dave Kelso, Paul Copioli, Rob Mainieri, Dan Green, Mark Breadner, John Novak, Chris Fultz, John Larock, Earl Scime, Fredi Lajvardi, Lane Matheson, Mark Lawrence, Eric Stokely, Glenn Lee, Gail Drake, Allen Gregory, Lucien Junkin, Matt Fagen and Christine Sapio.</p></div></article><article data-page="10"><b>p. 10</b><div><strong>Reading the manual</strong><p>The guide covers the game, field, scoring, robot and tournament. Capitalized terms have defined meanings. Explanatory boxes clarify intent and examples. Read the operative rule for the actual requirement. Alumni can return as volunteers and bring new lessons back to their teams. The volunteer leads include Laurie Shimizu and Sarah Plemmons for coordination, James Cerar and Mark McLeod for technical advice, Scott Goering and Ayla DeLaat for fields, Cindy Stong and Allen Bancroft for judging, Aidan Browne and Jon Zawislak for refereeing and Al Skierkiewicz and Chuck Dickerson for inspection.</p></div></article><article data-page="11"><b>p. 11</b><div><strong>How to read a rule number</strong><p>G covers robots in play, H people, R construction, I inspection and T tournaments. The digits identify subsection and sequence. Asterisks flag recurring rules. Exact wording takes priority over headlines, and imperial measurements govern. In a code like G209, the 2 points to subsection two and 09 means its ninth rule. Rule conversions round maximums down and minimums up. Other conversions use the nearest whole unit.</p></div></article><article data-page="12"><b>p. 12</b><div><strong>Changes and clarifications</strong><p>The official English PDF controls translations. Updates normally appear Tuesdays and Fridays before Week 1, then Tuesdays through the final District Championship week. Search the official Q&amp;A for interpretations and check revisions. The team advocate can arrange assistive text for individual use. The question system also covers official field drawings, awards and event material. Updates start on the Tuesday following Kickoff.</p></div></article><article data-page="13"><b>p. 13</b><div><strong>Asking a useful question</strong><p>Cite the relevant rules and describe a specific situation. Vague hypotheticals, past calls and requests to approve a whole design fall outside Q&amp;A. Event officials retain their respective authority. Ask about a proposed action and the rule that might apply. A question about whether a specific design will pass belongs with inspectors. A disputed field call goes to the Head Referee.</p></div></article></div>
@@ -520,14 +525,72 @@ function searchStart(){
 const reviews=sections.map(sec=>sec.querySelector('.review'));
 const progressKey=n=>'charged-up:full:v1:'+n;
 const endOf=n=>timing.guide[n].at(-1)+1000;
-const heard=[null,...sections.map((sec,i)=>{
- try{
-   const saved=JSON.parse(localStorage.getItem(progressKey(i+1))||'[]');
-   if(Array.isArray(saved)&&saved.every(r=>Array.isArray(r)&&r.length===2&&
-      r.every(Number.isFinite)&&r[0]>=0&&r[0]<r[1]&&r[1]<=endOf(i+1)))return saved;
- }catch{}
- return [];
-})];
+const resumeButton=one('#continueReading');
+const bookmarkKey=(n,kind)=>'charged-up:bookmark:v1:'+kind+':'+n;
+const bookmarks=new Map();
+function readSaved(key){
+ try{return JSON.parse(localStorage.getItem(key))}
+ catch(error){if(!(error instanceof SyntaxError))one('#saveWarning').hidden=false;return null}
+}
+function save(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value))}
+ catch{one('#saveWarning').hidden=false}
+}
+function savedRanges(n){
+ const saved=readSaved(progressKey(n));
+ return Array.isArray(saved)?saved.filter(r=>Array.isArray(r)&&r.length===2&&
+   r.every(Number.isFinite)&&r[0]>=0&&r[0]<r[1]&&r[1]<=endOf(n)):[];
+}
+function mergeRanges(parts){
+ const merged=[];
+ for(const part of parts.sort((a,b)=>a[0]-b[0])){
+   const prev=merged.at(-1);
+   if(prev&&part[0]<=prev[1]+3)prev[1]=Math.max(prev[1],part[1]);
+   else merged.push(part.slice());
+ }
+ return merged;
+}
+const heard=[null,...sections.map((_,i)=>mergeRanges(savedRanges(i+1)))];
+function restoreBookmark(n,kind){
+ const key=bookmarkKey(n,kind),saved=readSaved(key);
+ const mark={n,kind,ms:0,at:0,rate:'1'};
+ if(saved&&Number.isFinite(saved.ms)&&saved.ms>=0&&Number.isFinite(saved.at)&&
+    Array.from(speed.options).some(o=>o.value===saved.rate)){
+   mark.ms=saved.ms;mark.at=saved.at;mark.rate=saved.rate;
+ }else if(kind==='guide'&&firstGap(n)<endOf(n)){
+   // Older visits only stored the intervals heard for quiz credit.
+   mark.ms=firstGap(n);
+ }
+ bookmarks.set(key,mark);
+}
+function latestBookmark(){
+ return [...bookmarks.values()].filter(b=>b.ms>0).sort((a,b)=>b.at-a.at)[0];
+}
+function showBookmark(){
+ const b=latestBookmark();
+ resumeButton.hidden=!b;
+ if(!b)return;
+ const words=(b.rate==='1'?timing:pacedTimings[b.rate])[b.kind][b.n];
+ const normal=timing[b.kind][b.n];
+ const seconds=Math.floor(mapTime(b.ms,normal,words,normal.at(-1)+1000,words.at(-1)+1000/Number(b.rate))/1000);
+ const time=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ const title=chapter.options[b.n-1].textContent;
+ const label='▶ Resume '+title+(b.kind==='brief'?' summary':'')+' · '+time+' · '+b.rate+'×';
+ if(resumeButton.textContent!==label)resumeButton.textContent=label;
+}
+function remember(s){
+ if(!s||!player.played.length||!Number.isFinite(player.duration)||!player.duration||player.seeking)return;
+ const time=player.currentTime;
+ if(time<=0||s.last===time)return;
+ s.last=time;
+ const {n,kind,rate}=s,normal=timing[kind][n];
+ const ms=player.ended||time>=player.duration?0:mapTime(time*1000,s.words,normal,player.duration*1000,normal.at(-1)+1000);
+ const bookmark={n,kind,ms,rate,at:Date.now()};
+ const key=bookmarkKey(n,kind);
+ bookmarks.set(key,bookmark);
+ save(key,bookmark);
+ showBookmark();
+}
 function mapTime(ms,from,to,fromEnd,toEnd){
  if(ms<=0)return 0;
  if(ms>=fromEnd)return toEnd;
@@ -562,12 +625,13 @@ function renderLock(n){
 let session=null;
 function recordListening(){
  const s=session;
- if(!s||s.from===null||player.muted||player.volume===0||!Number.isFinite(player.duration)||!player.duration)return;
+ remember(s);
+ if(!s||s.kind!=='guide'||s.from===null||player.muted||player.volume===0||!Number.isFinite(player.duration)||!player.duration)return;
  const n=s.n,total=endOf(n);
  if(firstGap(n)===total)return;
  const ranges=player.played,duration=player.duration*1000,normal=timing.guide[n];
  const convert=t=>mapTime(t*1000,s.words,normal,duration,total);
- const parts=heard[n].slice();
+ const parts=heard[n].concat(savedRanges(n));
  // The media element reports real playback intervals. Seeking leaves holes.
  for(let i=0;i<ranges.length;i++){
    const start=Math.max(s.from,ranges.start(i)),end=ranges.end(i);
@@ -575,15 +639,10 @@ function recordListening(){
    const left=convert(start),right=convert(end);
    parts.push([left<2?0:left,duration-end*1000<2?total:right]);
  }
- const merged=[];
- for(const part of parts.sort((a,b)=>a[0]-b[0])){
-   const prev=merged.at(-1);
-   if(prev&&part[0]<=prev[1]+3)prev[1]=Math.max(prev[1],part[1]);
-   else merged.push(part.slice());
- }
+ const merged=mergeRanges(parts);
  heard[n]=merged;
  renderLock(n);
- try{localStorage.setItem(progressKey(n),JSON.stringify(merged))}catch{}
+ save(progressKey(n),merged);
  if(firstGap(n)===total){
    const jump=one('#quizReady');
    jump.hidden=false;
@@ -612,6 +671,24 @@ player.addEventListener('seeked',()=>{
 player.addEventListener('timeupdate',recordListening);
 player.addEventListener('pause',recordListening);
 window.addEventListener('pagehide',recordListening);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)recordListening()});
+function syncProgress(key){
+ sections.forEach((_,i)=>{
+   const n=i+1;
+   if(!key||key===progressKey(n)){
+     heard[n]=mergeRanges(heard[n].concat(savedRanges(n)));
+     renderLock(n);
+   }
+   for(const kind of ['guide','brief']){
+     if(!key||key===bookmarkKey(n,kind))restoreBookmark(n,kind);
+   }
+ });
+ showBookmark();
+}
+window.addEventListener('storage',event=>{
+ if(event.key?.startsWith('charged-up:'))syncProgress(event.key);
+});
+window.addEventListener('pageshow',event=>{if(event.persisted)syncProgress()});
 
 let loadedPace='1';
 function loadPace(rate){
@@ -626,7 +703,7 @@ function loadPace(rate){
  player.src='audio/'+folder+(kind==='brief'?'':'guide')+track+'.mp3';
  player.load();
  player.playbackRate=1;
- if(kind==='guide'&&marks.length)session={n:track,words:marks,from:player.muted||player.volume===0?null:0};
+ if(marks.length)session={n:track,kind,rate,words:marks,from:player.muted||player.volume===0?null:0};
 }
 function changePace(rate){
  if(!track || rate===loadedPace)return;
@@ -646,10 +723,12 @@ function changePace(rate){
  if(resume)playTrack();
 }
 
-function startChapter(n,kind=mode.value,resumeMs=0){
+function startChapter(n,kind=mode.value,resumeMs=null){
  if(!chapters[n])return;
  player.pause();release();
  const sec=sections[n-1],brief=kind==='brief';
+ const saved=bookmarks.get(bookmarkKey(n,kind));
+ if(resumeMs===null&&!q.value.trim()&&saved?.ms)resumeMs=Math.max(0,saved.ms-300);
  const target=searchStart();
  const result=q.value.trim()&&sec.querySelector('article:not([hidden]),tbody tr:not([hidden])');
  if(q.value)reset();
@@ -678,7 +757,8 @@ function startChapter(n,kind=mode.value,resumeMs=0){
  const start=!brief&&(target&&sec.contains(target)?target:result);
  const index=start?Number(start.querySelector('.token')?.dataset.word):0;
  if(resumeMs>0){
-   player.currentTime=mapTime(resumeMs,timing.guide[n],marks,endOf(n),marks.at(-1)+1000/Number(speed.value))/1000;
+   const normal=timing[kind][n];
+   player.currentTime=mapTime(resumeMs,normal,marks,normal.at(-1)+1000,marks.at(-1)+1000/Number(speed.value))/1000;
  }else if(index>0&&marks[index])player.currentTime=marks[index]/1000;
  highlight(true);playTrack();
 }
@@ -700,8 +780,21 @@ sections.forEach((sec,i)=>{
    if(word&&sec===activeSection&&mode.value==='guide'&&!getSelection().toString())seek(+word.dataset.word);
  });
 });
+syncProgress();
+const initial=latestBookmark();
+if(initial)speed.value=initial.rate;
+resumeButton.onclick=()=>{
+ const saved=latestBookmark();
+ if(!saved)return;
+ speed.value=saved.rate;
+ setPanel(true);
+ startChapter(saved.n,saved.kind,Math.max(0,saved.ms-300));
+};
 listen.onclick=()=>{
  if(!reader.hidden){setPanel(false);return}
+ if(!track&&!q.value.trim()&&!resumeButton.hidden&&sections[0].getBoundingClientRect().top>header.offsetHeight+90){
+   resumeButton.click();return;
+ }
  const visible=sections.filter(s=>!s.hidden);
  const active=searchStart()?.closest("section")||visible.filter(s=>s.getBoundingClientRect().top<header.offsetHeight+90).pop()||visible[0]||sections[0];
  setPanel(true);
