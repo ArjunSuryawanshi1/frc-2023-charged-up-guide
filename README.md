@@ -20,7 +20,7 @@ These independent study notes summarize the 2023 edition. Consult the official s
 
 ## Listen to the guide
 
-Select **Listen** to start the detailed guide or **Read section** to begin a chapter. Search for a rule number or a page first to begin at that entry. Playback continues through later sections. **Summary** plays the short recording for the selected chapter.
+Select **Listen** at the top of the page or the **Resume** button to continue the latest unfinished recording at its saved speed. **Read section** and **Summary** remember separate positions for each chapter. Playback overlaps by a fraction of a second on resume. Drag the player back to zero to replay. Bookmarks and listening credit are saved on this site in this browser profile. Private sessions, clearing site data, switching devices or using a different host can leave that data unavailable. Search for a rule number or a page first to begin at that entry. Playback continues through later sections. **Summary** plays the short recording for the selected chapter.
 
 The active word is highlighted in the guide or the inline summary. Select another word to seek. **Follow text** keeps the spoken word vertically centered between the player and the bottom of the screen. Turn it off to scroll freely. **Find word** returns to the current word. Hide the player to keep listening or close it to stop. A new search ends playback.
 
